@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Inscrição Confirmada</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Header Styles */
+        :root {
+            --petrobras-green: #008542;
+            --petrobras-blue: #004b23;
+            --petrobras-yellow: #ffcc00;
+        }
+        .petrobras-header {
+            background-color: #fff;
+            border-bottom: 4px solid var(--petrobras-yellow);
+            width: 100%;
+        }
+
+        .petrobras-header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            gap: 30px;
+        }
+
+        .petrobras-logo-area {
+            background: #fff;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+        }
+
+        .petrobras-logo-area img {
+            max-height: 60px;
+            width: auto;
+        }
+
+        .petrobras-title-area {
+            background: transparent;
+            color: #003F6B;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+            text-align: left;
+        }
+
+        .petrobras-title-area h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            color: var(--petrobras-green);
+        }
+
+        .petrobras-title-area p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin: 4px 0 0 0;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--petrobras-blue);
+        }
+
+        @media (max-width: 768px) {
+            .petrobras-header-content {
+                flex-direction: column;
+                height: auto;
+                gap: 10px;
+                padding: 15px 0;
+            }
+            .petrobras-logo-area {
+                flex: none;
+                padding: 0;
+                border: none;
+            }
+            .petrobras-title-area {
+                padding: 0;
+                text-align: center;
+            }
+            .petrobras-title-area h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-400.ea42a37247439622.woff2") format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-600.844a17f0db94d147.woff2") format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-700.1c7c76152b40409f.woff2") format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rawline', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .headMensagem {
+            background: #008542;
+            color: #fff;
+            padding: 7px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        .headMensagem p {
+            margin: 0;
+        }
+
+        .footer {
+            background-color: #004b23;
+            color: #ffffff;
+            padding: 25px 0;
+            text-align: center;
+            margin-top: auto;
+            width: 100%;
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.1);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .btn-home {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #008542;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-home:hover {
+            background-color: #007035;
+        }
+    </style>
+</head>
+<body>
+    <div class="petrobras-header">
+        <div class="petrobras-header-content">
+            <div class="petrobras-logo-area">
+                <img src="../../logopetrobras.png" alt="Petrobras">
+            </div>
+            <div class="petrobras-title-area">
+                <h1>CONCURSO PETROBRAS 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="headMensagem">
+        <p>Inscrição <span> &gt; </span> Concurso Petrobras <span> &gt; </span> Sucesso</p>
+    </div>
+
+    <div class="main-content">
+        <div class="success-card">
+            <i class="fas fa-check-circle" style="font-size: 5rem; color: #008542; margin-bottom: 20px;"></i>
+            <h1 style="color:#008542;font-size:2rem;margin-bottom:10px;">Inscrição Confirmada!</h1>
+            <p style="font-size:1.2rem;color:#555;">Parabéns, <strong id="nomeCliente">Candidato</strong>!</p>
+            <p style="margin-top:10px;color:#555;">Seu pagamento foi recebido com sucesso e sua inscrição para o Concurso da Petrobras 2026 está garantida.</p>
+            
+            <div style="margin-top:30px;padding:15px;background:#f8f9fa;border-radius:8px;border:1px solid #ddd;">
+                <p style="font-weight:bold;color:#008542;margin-bottom:5px;">Próximos Passos:</p>
+                <p style="font-size:0.9rem;">Fique atento ao seu e-mail e ao site oficial para informações sobre o local de prova e cartão de confirmação.</p>
+            </div>
+            
+            <button onclick="window.location.href='../portal/index.html'" class="btn-home">
+                Voltar ao Início
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© CONCURSO PETROBRAS 2026 | Ambiente Seguro</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const pixData = JSON.parse(sessionStorage.getItem("pix_data1") || '{}');
+            const nome = sessionStorage.getItem("nomeCliente") || pixData.nome || "Candidato";
+            document.getElementById("nomeCliente").innerText = nome;
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

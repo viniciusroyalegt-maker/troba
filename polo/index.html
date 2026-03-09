@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petrobras - Agendamento</title>
+    
+    
+    <script src="../assets/js/3.4.16.js"></script>
+    <script src="../assets/js/cidades-prova.js"></script>
+    <link href="../assets/css/style.css" rel="stylesheet">
+
+    <style>
+        .location-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            background: #fff;
+        }
+        .location-card:hover {
+            border-color: var(--petrobras-green);
+            background: #f9f9f9;
+        }
+        .location-card.selected {
+            border-color: var(--petrobras-green);
+            background-color: #f0fdf4;
+            border-width: 2px;
+        }
+        .location-card input[type="radio"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+        }
+        .location-card .city-name {
+            font-weight: 600;
+            color: var(--petrobras-blue);
+        }
+        .cargo-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .cargo-title {
+            color: #166534;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .cargo-details {
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+        .city-list-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .badge-uf {
+            background-color: var(--petrobras-blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-gov">
+        <div class="container-gov header-content">
+            <div class="logo-gov">
+                <img src="../assets/images/top_gov-5.jpg" alt="gov.br">
+            </div>
+            <div class="header-links">
+                <a href="#">ACESSO À INFORMAÇÃO</a>
+                <a href="#">PARTICIPE</a>
+                <a href="#">SERVIÇOS</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="petrobras-header">
+        <div class="petrobras-header-content">
+            <div class="petrobras-logo-area">
+                <img src="../../logopetrobras.png" alt="Petrobras">
+            </div>
+            <div class="petrobras-title-area">
+                <h1>CONCURSO PETROBRAS 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-step completed">
+            <div class="step-number">1</div>
+            <div class="step-label">Início</div>
+        </div>
+        <div class="progress-step completed">
+            <div class="step-number">2</div>
+            <div class="step-label">Dados</div>
+        </div>
+        <div class="progress-step completed">
+            <div class="step-number">3</div>
+            <div class="step-label">Endereço</div>
+        </div>
+        <div class="progress-step completed">
+            <div class="step-number">4</div>
+            <div class="step-label">Formulário</div>
+        </div>
+        <div class="progress-step active">
+            <div class="step-number">5</div>
+            <div class="step-label">Agendamento</div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="main-card">
+            <h2 class="section-title">Local de Prova</h2>
+            <p class="section-subtitle">Selecione onde deseja realizar sua prova e confirme seu e-mail.</p>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Candidato</span>
+                    <span class="info-value" id="nome-display">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CPF</span>
+                    <span class="info-value" id="cpf-display">---</span>
+                </div>
+            </div>
+
+            <div class="cargo-box">
+                <div class="cargo-title">
+                    <svg style="width:20px;height:20px;margin-right:8px" viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,16.5L18,9.5L16.58,8.08L11,13.67L7.92,10.58L6.5,12L11,16.5Z" /></svg>
+                    CARGO SELECIONADO
+                </div>
+                <div id="cargo-nome-display" class="font-bold text-gray-800 text-lg mb-1">Carregando cargo...</div>
+                <div class="cargo-details">
+                    Salário: R$ 3.446,23 a R$ 11.000,00 | Vagas: 1.200<br>
+                    Banca: Fundação Cesgranrio
+                </div>
+            </div>
+
+            <form id="local-form">
+                <div class="mb-6">
+                    <h4 class="font-bold text-gray-800 flex items-center mb-3">
+                        <svg style="width:20px;height:20px;margin-right:8px;color:var(--petrobras-blue)" viewBox="0 0 24 24"><path fill="currentColor" d="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z" /></svg>
+                        MUNICÍPIO DE PROVA EM <span id="uf-badge" class="badge-uf">--</span>
+                    </h4>
+                    <p class="text-sm text-gray-600 mb-4 italic">Selecione o local onde deseja realizar sua prova. Identificamos o polo mais próximo: <strong id="polo-selecionado-preview" style="color:var(--petrobras-green)">Carregando...</strong></p>
+                    
+                    <div id="lista-cidades-dinamica" class="city-list-container">
+                        <!-- Cidades serão inseridas aqui -->
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="info-label" for="email-confirmacao">E-mail para recebimento do comprovante:</label>
+                    <input type="email" id="email-confirmacao" class="form-input" placeholder="seu-email@exemplo.com" required>
+                    <p class="text-xs text-gray-500 mt-2">Certifique-se de que o e-mail está correto para receber seu cartão de confirmação.</p>
+                </div>
+
+                <div id="selection-status" class="text-center mb-4"></div>
+
+                <button type="submit" id="submit-button" class="btn-primary w-full py-4 text-lg" disabled>
+                    GERAR CARTÃO DE INSCRIÇÃO
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer-gov">
+        <div class="container-gov">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../assets/images/top_gov-5.jpg" alt="gov.br" style="height: 24px; filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">ACESSO À INFORMAÇÃO</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">PARTICIPE</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">SERVIÇOS</a>
+                </div>
+            </div>
+            <p style="font-size: 11px; opacity: 0.7; margin-top: 10px; text-align: center;">Brasília, DF - 2026 | Sua segurança é nossa prioridade. Dados protegidos pela LGPD.</p>
+        </div>
+    </footer>
+
+    <script>
+                const polosPorEstadoFallback = {
+            "AC": ["Rio Branco", "Cruzeiro do Sul"],
+            "AL": ["Maceió", "Arapiraca"],
+            "AM": ["Manaus", "Itacoatiara"],
+            "AP": ["Macapá", "Santana"],
+            "BA": ["Salvador", "Feira de Santana", "Vitória da Conquista"],
+            "CE": ["Fortaleza", "Juazeiro do Norte", "Sobral"],
+            "DF": ["Brasília", "Taguatinga"],
+            "ES": ["Vitória", "Vila Velha", "Serra"],
+            "GO": ["Goiânia", "Aparecida de Goiânia", "Anápolis"],
+            "MA": ["São Luís", "Imperatriz"],
+            "MG": ["Belo Horizonte", "Uberlândia", "Contagem", "Juiz de Fora"],
+            "MS": ["Campo Grande", "Dourados"],
+            "MT": ["Cuiabá", "Várzea Grande"],
+            "PA": ["Belém", "Ananindeua", "Santarém"],
+            "PB": ["João Pessoa", "Campina Grande"],
+            "PE": ["Recife", "Jaboatão dos Guararapes", "Olinda"],
+            "PI": ["Teresina", "Parnaíba"],
+            "PR": ["Curitiba", "Londrina", "Maringá"],
+            "RJ": ["Rio de Janeiro", "São Gonçalo", "Duque de Caxias", "Niterói"],
+            "RN": ["Natal", "Mossoró"],
+            "RO": ["Porto Velho", "Ji-Paraná"],
+            "RR": ["Boa Vista"],
+            "RS": ["Porto Alegre", "Caxias do Sul", "Pelotas"],
+            "SC": ["Florianópolis", "Joinville", "Blumenau"],
+            "SE": ["Aracaju", "Nossa Senhora do Socorro"],
+            "SP": ["São Paulo", "Guarulhos", "Campinas", "São Bernardo do Campo"],
+            "TO": ["Palmas", "Araguaína"]
+        };
+
+                const cargosMap = {
+            "TECNICO_ENFERMAGEM": "Técnico Júnior - Enfermagem do Trabalho",
+            "TECNICO_INSPECAO": "Técnico Júnior - Inspeção de Equipamentos e Instalações",
+            "TECNICO_LOGISTICA": "Técnico Júnior - Logística de Transportes - Controle",
+            "TECNICO_MANUTENCAO_CALDEIRARIA": "Técnico Júnior - Manutenção - Caldeiraria",
+            "TECNICO_MANUTENCAO_ELETRICA": "Técnico Júnior - Manutenção - Elétrica",
+            "TECNICO_MANUTENCAO_INSTRUMENTACAO": "Técnico Júnior - Manutenção - Instrumentação",
+            "TECNICO_MANUTENCAO_MECANICA": "Técnico Júnior - Manutenção - Mecânica",
+            "TECNICO_OPERACAO": "Técnico Júnior - Operação",
+            "TECNICO_OPERACAO_LASTRO": "Técnico Júnior - Operação de Lastro",
+            "TECNICO_PROJETOS_EDIFICACOES": "Técnico Júnior - Projetos, Construção e Montagem - Edificações",
+            "TECNICO_PROJETOS_ELETRICA": "Técnico Júnior - Projetos, Construção e Montagem - Elétrica",
+            "TECNICO_PROJETOS_ELETRONICA": "Técnico Júnior - Projetos, Construção e Montagem - Eletrônica",
+            "TECNICO_PROJETOS_ESTRUTURAS": "Técnico Júnior - Projetos, Construção e Montagem - Estruturas Navais",
+            "TECNICO_PROJETOS_INSTRUMENTACAO": "Técnico Júnior - Projetos, Construção e Montagem - Instrumentação",
+            "TECNICO_PROJETOS_MECANICA": "Técnico Júnior - Projetos, Construção e Montagem - Mecânica",
+            "TECNICO_SEGURANCA": "Técnico Júnior - Segurança do Trabalho",
+            "TECNICO_SUPRIMENTOS": "Técnico Júnior - Suprimento de Bens e Serviços - Administração",
+            "TECNICO_QUIMICA": "Técnico Júnior - Química de Petróleo",
+            "ADMINISTRACAO": "Profissional Júnior - Administração",
+            "ANALISE_SOFTWARE": "Profissional Júnior - Análise de Sistemas - Engenharia de Software",
+            "ANALISE_INFRA": "Profissional Júnior - Análise de Sistemas - Infraestrutura",
+            "ANALISE_PROCESSOS": "Profissional Júnior - Análise de Sistemas - Processos de Negócio",
+            "CIENCIA_DADOS": "Profissional Júnior - Ciência de Dados",
+            "ECONOMIA": "Profissional Júnior - Economia",
+            "ENGENHARIA_AMBIENTAL": "Profissional Júnior - Engenharia Ambiental",
+            "ENGENHARIA_CIVIL": "Profissional Júnior - Engenharia Civil",
+            "ENGENHARIA_EQUIP_ELETRICA": "Profissional Júnior - Engenharia de Equipamentos - Elétrica",
+            "ENGENHARIA_EQUIP_ELETRONICA": "Profissional Júnior - Engenharia de Equipamentos - Eletrônica",
+            "ENGENHARIA_EQUIP_INSPECAO": "Profissional Júnior - Engenharia de Equipamentos - Inspeção",
+            "ENGENHARIA_EQUIP_MECANICA": "Profissional Júnior - Engenharia de Equipamentos - Mecânica",
+            "ENGENHARIA_EQUIP_TERMINAIS": "Profissional Júnior - Engenharia de Equipamentos - Terminais e Dutos",
+            "ENGENHARIA_PETROLEO": "Profissional Júnior - Engenharia de Petróleo",
+            "ENGENHARIA_PROCESSAMENTO": "Profissional Júnior - Engenharia de Processamento",
+            "ENGENHARIA_PRODUCAO": "Profissional Júnior - Engenharia de Produção",
+            "ENGENHARIA_SEGURANCA_PROCESSO": "Profissional Júnior - Engenharia de Segurança de Processo",
+            "ENGENHARIA_SEGURANCA_TRABALHO": "Profissional Júnior - Engenharia de Segurança do Trabalho",
+            "ENGENHARIA_NAVAL": "Profissional Júnior - Engenharia Naval",
+            "GEOFISICA_FISICA": "Profissional Júnior - Geofísica - Física",
+            "GEOFISICA_GEOLOGIA": "Profissional Júnior - Geofísica - Geologia",
+            "GEOLOGIA": "Profissional Júnior - Geologia"
+        };
+
+                function getCargoDetails(key) {
+             if (!key) return { salario: "R$ 3.446,23 a R$ 11.000,00", vagas: "1.200" };
+             
+             if (key.startsWith("TECNICO_")) return { salario: "Até R$ 5.878,82", vagas: "800" };
+             
+             // Nível Superior
+             return { salario: "Até R$ 11.000,00", vagas: "400" };
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Recupera dados do localStorage com fallback
+            const cpfDataRaw = localStorage.getItem("cpfData") || "{}";
+            let cpfData = {};
+            try {
+                cpfData = JSON.parse(cpfDataRaw);
+            } catch (e) {
+                console.error("Erro ao parsear cpfData", e);
+            }
+
+            const nomeConfirmado = localStorage.getItem("nomeConfirmado");
+            const addrData = JSON.parse(localStorage.getItem("enderecoData") || "{}");
+            const quest = JSON.parse(localStorage.getItem("questionarioSocioeconomico") || "{}");
+            const cidadeProvaData = JSON.parse(localStorage.getItem("cidadeProvaDeterminada") || "{}");
+            const emailSalvo = localStorage.getItem("emailConfirmacao");
+
+            // Helper para extrair nome e CPF de várias estruturas possíveis
+            const getNome = () => {
+                if (nomeConfirmado) return nomeConfirmado;
+                if (cpfData.nome) return cpfData.nome;
+                if (cpfData.NOME) return cpfData.NOME;
+                if (cpfData.DADOS && cpfData.DADOS.NOME) return cpfData.DADOS.NOME;
+                if (cpfData.dados && cpfData.dados.NOME) return cpfData.dados.NOME;
+                return "CANDIDATO";
+            };
+
+            const getCPF = () => {
+                if (cpfData.cpf) return cpfData.cpf;
+                if (cpfData.CPF) return cpfData.CPF;
+                if (cpfData.DADOS && cpfData.DADOS.CPF) return cpfData.DADOS.CPF;
+                if (cpfData.dados && cpfData.dados.CPF) return cpfData.dados.CPF;
+                return "---";
+            };
+
+            const userData = {
+                NOME: getNome(),
+                CPF: getCPF()
+            };
+
+            document.getElementById("nome-display").textContent = userData.NOME;
+            document.getElementById("cpf-display").textContent = userData.CPF;
+
+            const cargoKey = quest.selectOpcao;
+            if (cargoKey && cargosMap[cargoKey]) {
+                document.getElementById("cargo-nome-display").textContent = cargosMap[cargoKey];
+                
+                // Atualizar detalhes do cargo dinamicamente
+                const details = getCargoDetails(cargoKey);
+                const detailsElement = document.querySelector(".cargo-details");
+                if (detailsElement) {
+                    detailsElement.innerHTML = `Salário: ${details.salario} | Vagas: ${details.vagas}<br>Banca: Fundação Cesgranrio | Prova: 24 de maio de 2026`;
+                }
+            } else {
+                document.getElementById("cargo-nome-display").textContent = "Concurso Petrobras 2026";
+                const detailsElement = document.querySelector(".cargo-details");
+                if (detailsElement) {
+                    detailsElement.innerHTML = `Salário: R$ 3.446,23 a R$ 11.000,00 | Vagas: 1.200<br>Banca: Fundação Cesgranrio | Prova: 24 de maio de 2026`;
+                }
+            }
+
+            const ufUsuario = (addrData.uf || cidadeProvaData.uf || "RJ").toUpperCase();
+            const cidadeUsuario = addrData.cidade || cidadeProvaData.cidadeOriginal || "";
+            document.getElementById("uf-badge").textContent = ufUsuario;
+            
+            let cidadePreSelecionada = cidadeProvaData?.cidadeProva || localStorage.getItem("cidadeProvaSelecionada");
+
+            const container = document.getElementById("lista-cidades-dinamica");
+            let polosOficiais = (window.CIDADES_PROVA && window.CIDADES_PROVA[ufUsuario]) || polosPorEstadoFallback[ufUsuario] || ["Capital"];
+            let polosFinal = [...polosOficiais];
+            const normalize = (s) => s ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim() : "";
+            
+            if (cidadeUsuario && !polosFinal.some(p => normalize(p) === normalize(cidadeUsuario))) {
+                polosFinal.unshift(cidadeUsuario);
+            }
+            
+            container.innerHTML = "";
+            let anySelected = false;
+
+            polosFinal.forEach((cidade) => {
+                const fullValue = `${cidade} - ${ufUsuario}`;
+                let isSelected = false;
+                
+                if (!anySelected) {
+                    if (cidadeUsuario && normalize(cidade) === normalize(cidadeUsuario)) isSelected = true;
+                    else if (cidadePreSelecionada && (normalize(cidade) === normalize(cidadePreSelecionada) || normalize(fullValue) === normalize(cidadePreSelecionada))) isSelected = true;
+                }
+                
+                if (isSelected) anySelected = true;
+
+                const card = document.createElement("div");
+                card.className = `location-card ${isSelected ? 'selected' : ''}`;
+                card.onclick = function() { selectCity(this, fullValue); };
+                card.innerHTML = `
+                    <input type="radio" name="cidade-prova" value="${fullValue}" ${isSelected ? 'checked' : ''}>
+                    <span class="city-name">${fullValue}</span>
+                `;
+                container.appendChild(card);
+            });
+
+            if (!anySelected && container.firstChild) {
+                selectCity(container.firstChild, container.firstChild.querySelector('input').value);
+            } else if (anySelected) {
+                const selectedValue = container.querySelector('input:checked').value;
+                document.getElementById("polo-selecionado-preview").textContent = selectedValue;
+                localStorage.setItem("cidadeProvaSelecionada", selectedValue);
+            }
+
+            const emailInput = document.getElementById("email-confirmacao");
+            if (emailSalvo) emailInput.value = emailSalvo;
+            emailInput.addEventListener("input", validate);
+            validate();
+        });
+
+        function selectCity(element, value) {
+            document.querySelectorAll(".location-card").forEach(c => c.classList.remove("selected"));
+            element.classList.add("selected");
+            element.querySelector('input').checked = true;
+            document.getElementById("polo-selecionado-preview").textContent = value;
+            localStorage.setItem("cidadeProvaSelecionada", value);
+            validate();
+        }
+
+        function validate() {
+            const email = document.getElementById("email-confirmacao").value;
+            const cidade = document.querySelector('input[name="cidade-prova"]:checked');
+            const btn = document.getElementById("submit-button");
+            const status = document.getElementById("selection-status");
+            const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+            if (cidade && isEmailValid) {
+                btn.disabled = false;
+                status.textContent = "";
+            } else {
+                btn.disabled = true;
+                status.textContent = !cidade ? "Selecione o local de prova" : "Digite um e-mail válido";
+                status.className = "text-sm text-red-500 mb-2";
+            }
+        }
+
+        document.getElementById("local-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            localStorage.setItem("emailConfirmacao", document.getElementById("email-confirmacao").value);
+            localStorage.setItem("inscricaoConcluida", "true");
+            
+            const nextUrl = "../resumo/index.html";
+            if (typeof redirectWithUtmParams === 'function') {
+                redirectWithUtmParams(nextUrl);
+            } else {
+                window.location.href = nextUrl + window.location.search;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+

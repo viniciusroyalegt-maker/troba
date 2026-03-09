@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petrobras - Informações da Inscrição</title>
+    
+    <script src="../assets/js/pix_service.js"></script>
+    <script src="../assets/js/3.4.16.js"></script>
+    <link href="../assets/css/style.css" rel="stylesheet">
+    
+
+    <style>
+        .info-section {
+            margin-bottom: 30px;
+            padding-left: 15px;
+            border-left: 4px solid var(--petrobras-yellow);
+        }
+        .info-section h3 {
+            color: var(--petrobras-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .info-list {
+            list-style: disc;
+            margin-left: 20px;
+            color: #444;
+        }
+        .info-list li {
+            margin-bottom: 8px;
+        }
+        .alert-box {
+            background-color: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        .alert-icon {
+            color: #dc2626;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        .alert-content {
+            color: #991b1b;
+            font-size: 0.95rem;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-card {
+            background: white;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .modal-title {
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 1.25rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        /* Spinner de carregamento */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header-gov">
+        <div class="container-gov header-content">
+            <div class="logo-gov">
+                <img src="../assets/images/top_gov-5.jpg" alt="gov.br">
+            </div>
+            <div class="header-links">
+                <a href="#">ACESSO À INFORMAÇÃO</a>
+                <a href="#">PARTICIPE</a>
+                <a href="#">SERVIÇOS</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="petrobras-header">
+        <div class="petrobras-header-content">
+            <div class="petrobras-logo-area">
+                <img src="../../logopetrobras.png" alt="Petrobras">
+            </div>
+            <div class="petrobras-title-area">
+                <h1>CONCURSO PETROBRAS 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="main-card">
+            <h2 class="section-title">Confirmação de Inscrição</h2>
+            <p class="section-subtitle">Sua pré-inscrição foi realizada com sucesso. Confira as informações abaixo.</p>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Candidato</span>
+                    <span class="info-value" id="nome-display">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CPF</span>
+                    <span class="info-value" id="cpf-display">---</span>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <div class="info-section">
+                    <h3>Formato da Prova</h3>
+                    <ul class="info-list">
+                        <li><strong>Questões objetivas:</strong> Múltipla escolha (Língua Portuguesa, Matemática e Conhecimentos Específicos).</li>
+                        <li><strong>Conhecimentos específicos:</strong> De acordo com a ênfase do cargo selecionado (Operação, Manutenção, Engenharia, etc.).</li>
+                        <li><strong>Prova de Títulos:</strong> Avaliação de títulos para cargos de nível superior.</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>Critérios de Aprovação</h3>
+                    <ul class="info-list">
+                        <li>Atingir nota mínima na prova objetiva estabelecida no edital.</li>
+                        <li>Ser aprovado em todas as etapas eliminatórias.</li>
+                        <li>Classificação final dentro do número de vagas oferecidas (1.200 vagas previstas).</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>Próximas Etapas</h3>
+                    <ul class="info-list">
+                        <li>Convocação para exames médicos e curso de formação.</li>
+                        <li>Curso de formação para novos empregados.</li>
+                        <li>Contratação sob o regime CLT e benefícios.</li>
+                    </ul>
+                </div>
+
+                <div class="alert-box">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <strong>PAGAMENTO PENDENTE:</strong> Sua inscrição ainda não foi confirmada. Para garantir sua participação no Concurso Público Petrobras 2026, é necessário efetuar o pagamento da taxa de inscrição imediatamente.
+                    </div>
+                </div>
+
+                <button id="pagar-button" class="btn-primary w-full py-4 text-lg flex justify-center items-center">
+                    <svg style="width:24px;height:24px;margin-right:10px" viewBox="0 0 24 24"><path fill="currentColor" d="M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" /></svg>
+                    PAGAR TAXA E CONCLUIR INSCRIÇÃO
+                </button>
+            </div>
+        </div>
+    </main>
+
+            <div id="payment-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">⚠️ Aviso Importante</div>
+            <div class="text-gray-700 space-y-4">
+                <p>Ao prosseguir, você concorda com os termos do edital e se compromete a realizar o pagamento obrigatório da taxa de inscrição no valor de <strong id="modal-valor-display" class="text-red-600">R$ 80,00</strong>.</p>
+                
+                <div style="background:#fff7ed; border:1px solid #ffedd5; padding:15px; border-radius:8px; font-size:0.9rem">
+                    <p style="color:#9a3412; font-weight:700; margin-bottom:5px">Atenção:</p>
+                    <ul style="color:#9a3412; list-style:disc; margin-left:20px">
+                        <li>O código PIX é gerado apenas uma vez por CPF.</li>
+                        <li>O código tem validade de <strong>10 minutos</strong>.</li>
+                        <li>O não pagamento no prazo pode invalidar sua inscrição.</li>
+                    </ul>
+                </div>
+
+                <p class="text-sm font-bold text-green-700">✅ Sua inscrição será confirmada automaticamente após o pagamento.</p>
+            </div>
+            
+            <button id="confirm-payment" class="btn-primary w-full py-3 mt-6">
+                VOU REALIZAR O PAGAMENTO AGORA
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer-gov">
+        <div class="container-gov">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../assets/images/top_gov-5.jpg" alt="gov.br" style="height: 24px; filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">ACESSO À INFORMAÇÃO</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">PARTICIPE</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">SERVIÇOS</a>
+                </div>
+            </div>
+            <p style="font-size: 11px; opacity: 0.7; margin-top: 10px; text-align: center;">Brasília, DF - 2026 | Concurso Público regido pelo edital nº 01/2026.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // ===========================================
+            // 1. CARREGAR DADOS DO USUÁRIO NO DISPLAY
+            // ===========================================
+            // Recupera dados do localStorage com fallback robusto
+            const cpfData = JSON.parse(localStorage.getItem("cpfData") || "{}");
+            const nomeConfirmado = localStorage.getItem("nomeConfirmado");
+            
+            console.log("Informacoes - Dados recuperados:", { cpfData, nomeConfirmado });
+
+            // Tenta obter o nome de várias fontes
+            let nomeFinal = "CANDIDATO";
+            if (nomeConfirmado && nomeConfirmado.trim() !== "") {
+                nomeFinal = nomeConfirmado;
+            } else if (cpfData.nome) {
+                nomeFinal = cpfData.nome;
+            } else if (cpfData.NOME) {
+                nomeFinal = cpfData.NOME;
+            } else if (cpfData.DADOS && cpfData.DADOS.NOME) {
+                nomeFinal = cpfData.DADOS.NOME;
+            } else if (cpfData.dados && cpfData.dados.NOME) {
+                nomeFinal = cpfData.dados.NOME;
+            }
+
+            // Tenta obter o CPF de várias fontes
+            let cpfFinal = "---";
+            if (cpfData.cpf) {
+                cpfFinal = cpfData.cpf;
+            } else if (cpfData.CPF) {
+                cpfFinal = cpfData.CPF;
+            } else if (cpfData.DADOS && cpfData.DADOS.CPF) {
+                cpfFinal = cpfData.DADOS.CPF;
+            } else if (cpfData.dados && cpfData.dados.CPF) {
+                cpfFinal = cpfData.dados.CPF;
+            }
+
+            const userData = {
+                NOME: nomeFinal,
+                CPF: cpfFinal
+            };
+
+            if ((userData.CPF === "---" || userData.CPF === "N/A") && userData.NOME === "CANDIDATO") {
+                console.warn("⚠️ Dados de usuário não encontrados. Redirecionando para Home.");
+                // window.location.href = "../portal/index.html"; // Comentado para debug
+            }
+
+            let nomeCandidato = userData.NOME;
+            let cpfCandidato = userData.CPF;
+            
+            document.getElementById("nome-display").textContent = nomeCandidato;
+            document.getElementById("cpf-display").textContent = cpfCandidato;
+
+            // Atualizar valor da inscrição visualmente
+            const valorInscricao = localStorage.getItem("valor_inscricao") || "80,00";
+            const priceElements = document.querySelectorAll(".text-red-600");
+            priceElements.forEach(el => {
+                if (el.textContent.includes("R$")) {
+                    el.textContent = `R$ ${valorInscricao}`;
+                }
+            });
+
+            // ===========================================
+            // 2. ELEMENTOS DO MODAL PIX
+            // ===========================================
+            const pagarButton = document.getElementById("pagar-button");
+            const modal = document.getElementById("payment-modal");
+            const confirmButton = document.getElementById("confirm-payment");
+
+            // Abrir modal
+            pagarButton.addEventListener("click", () => {
+                modal.style.display = "flex";
+            });
+            
+            // Fechar modal clicando fora
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.style.display = "none";
+            });
+
+            // ===========================================
+            // 3. FUNÇÃO PARA FECHAR MODAL
+            // ===========================================
+            function closePaymentModal() {
+                if (modal) {
+                    modal.style.display = "none";
+                }
+            }
+
+            // ===========================================
+            // 4. LÓGICA DE GERAÇÃO DO PIX (ADAPTADA)
+            // ===========================================
+            confirmButton.addEventListener("click", async function () {
+                // Atualiza botão para estado de loading
+                const originalText = confirmButton.innerHTML;
+                confirmButton.disabled = true;
+                confirmButton.innerHTML = '<span class="spinner"></span> Gerando PIX...';
+                
+                try {
+                    /* === COLETA DADOS DO LOCALSTORAGE === */
+                    // Usa os dados já carregados do candidato
+                    let cpf = cpfCandidato.replace(/\D/g, ""); // Remove não-números
+                    let nome = nomeCandidato.trim();
+                    
+                    console.log("📥 Dados coletados:", { nome, cpf });
+                    
+                    // Validação básica
+                    if (!cpf || cpf.length < 11) {
+                        throw new Error("CPF não encontrado ou inválido");
+                    }
+                    
+                    if (!nome || nome.trim() === "") {
+                        throw new Error("Nome não encontrado");
+                    }
+                    
+                    /* === VERIFICA SE JÁ TEM PIX GERADO === */
+                    // Removido para permitir regeração se necessário, ou descomentar abaixo
+                    /*
+                    if (sessionStorage.getItem("pix_data1")) {
+                        console.log("📦 Pix já gerado, redirecionando...");
+                        closePaymentModal();
+                        window.location.href = "../pagamento/index.html";
+                        return;
+                    }
+                    */
+                    
+                    /* === GERA O PIX VIA BYNET (NOVA API) === */
+                    console.log("🌐 Gerando PIX via Bynet para:", nome, cpf);
+                    
+                    // Recuperar dados de endereço e contato com logs de debug
+                    const enderecoDataRaw = localStorage.getItem("enderecoData");
+                    const enderecoData = JSON.parse(enderecoDataRaw || "{}");
+                    const emailSalvo = localStorage.getItem("emailConfirmacao");
+
+                    console.log("📍 Endereço recuperado do localStorage:", enderecoData);
+                    
+                    // Dados do Cliente
+                    const customerData = {
+                        name: nome,
+                        email: emailSalvo || `${cpf}@naoinformado.com`,
+                        cpf: cpf,
+                        phone: (enderecoData.telefone || "11999999999").replace(/\D/g, ""),
+                        address: {
+                            street: enderecoData.logradouro || "Rua Desconhecida",
+                            number: enderecoData.numero || "0",
+                            complement: enderecoData.complemento || "",
+                            neighborhood: enderecoData.bairro || "Centro",
+                            city: enderecoData.cidade || "São Paulo",
+                            state: enderecoData.uf || "SP",
+                            cep: (enderecoData.cep || "01001000").replace(/\D/g, "")
+                        }
+                    };
+
+                    console.log("📦 Payload enviado para PixService:", customerData);
+
+                    // Dados do Produto
+                    const valorReais = localStorage.getItem("valor_inscricao") || "80,00";
+                    const productData = {
+                        title: "Taxa de Inscrição - CONCURSO PETROBRAS 2026",
+                        price: valorReais
+                    };
+
+                    // Instancia Serviço
+                    if (typeof PixService === 'undefined') {
+                        throw new Error("PixService não foi carregado corretamente.");
+                    }
+                    const pixService = new PixService('pk_live_P7tZi7H728K25f7nOh82UdkNkULmKIJO', 'sk_live_sN1OsqQgn4VqOtnJ9UTLKe49vPvXzxCS');
+                    
+                    const responseData = await pixService.createTransaction(customerData, productData);
+                    
+                    console.log("🔄 Resposta da API:", responseData);
+
+                    // A resposta da API Nitro vem dentro de 'data'
+                    const transactionData = responseData.data;
+                    
+                    // EXTRAÇÃO DOS CAMPOS NITRO
+                    const pixCode = transactionData.pix_code;
+                    const transactionId = transactionData.id;
+                    const status = transactionData.status || "pending";
+                    
+                    if (!pixCode) {
+                         console.error("Estrutura da resposta:", transactionData);
+                         throw new Error("Erro ao gerar PIX: QR Code não encontrado na resposta");
+                    }
+                    
+                    console.log("✅ Pix gerado com sucesso:", transactionId);
+                    
+                    /* === SALVA NO SESSIONSTORAGE === */
+                    const pixData = {
+                        pix: pixCode,
+                        externalId: transactionId,
+                        id: transactionId,
+                        status: status,
+                        nome: nome,
+                        cpf: cpf,
+                        valor: valorReais,
+                        geradoEm: new Date().toISOString()
+                    };
+                    
+                    sessionStorage.setItem("pix_data1", JSON.stringify(pixData));
+                    sessionStorage.setItem("externalId", transactionId);
+                    sessionStorage.setItem("pixCode", pixCode);
+                    sessionStorage.setItem("status", status);
+                    sessionStorage.setItem("nomeCliente", nome);
+                    sessionStorage.setItem("cpfCliente", cpf);
+                    
+                    /* === FECHA MODAL E REDIRECIONA === */
+                    console.log("🚀 Redirecionando para página do PIX...");
+                    
+                    closePaymentModal();
+                    window.location.href = "../pagamento/index.html";
+                    
+                } catch (error) {
+                    console.error("❌ Erro:", error);
+                    alert("Erro ao gerar PIX: " + error.message + "\nTente novamente.");
+                    
+                    // Restaura botão
+                    confirmButton.disabled = false;
+                    confirmButton.innerHTML = originalText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

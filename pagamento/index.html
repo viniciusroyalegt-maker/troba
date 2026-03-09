@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Pagamento PIX</title>
+    
+    <script src="../assets/js/pix_service.js"></script>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Header Styles */
+        :root {
+            --petrobras-green: #008542;
+            --petrobras-blue: #004b23;
+            --petrobras-yellow: #ffcc00;
+        }
+        .petrobras-header {
+            background-color: #fff;
+            border-bottom: 4px solid var(--petrobras-yellow);
+            width: 100%;
+        }
+
+        .petrobras-header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            gap: 30px;
+        }
+
+        .petrobras-logo-area {
+            background: #fff;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+        }
+
+        .petrobras-logo-area img {
+            max-height: 60px;
+            width: auto;
+        }
+
+        .petrobras-title-area {
+            background: transparent;
+            color: #003F6B;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+            text-align: left;
+        }
+
+        .petrobras-title-area h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            color: var(--petrobras-green);
+        }
+
+        .petrobras-title-area p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin: 4px 0 0 0;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--petrobras-blue);
+        }
+
+        @media (max-width: 768px) {
+            .petrobras-header-content {
+                flex-direction: column;
+                height: auto;
+                gap: 10px;
+                padding: 15px 0;
+            }
+            .petrobras-logo-area {
+                flex: none;
+                padding: 0;
+                border: none;
+            }
+            .petrobras-title-area {
+                padding: 0;
+                text-align: center;
+            }
+            .petrobras-title-area h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-400.ea42a37247439622.woff2") format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-600.844a17f0db94d147.woff2") format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("/static/fonts/rawline-700.1c7c76152b40409f.woff2") format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rawline', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            padding-top: 60px;
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            background-color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            height: 62px;
+        }
+        .logo {
+            width: 166px;
+            height: auto;
+        }
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .header-icon {
+            font-size: 18px;
+            color: #0056b3;
+        }
+        .container {
+            max-width: 600px;
+            margin: 7px auto;
+            padding: 0 14px;
+            flex: 1;
+        }
+        .payment-info {
+            background: #e8eced;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 13px;
+            border-left: 4px solid #0071AD;
+        }
+        .payment-info h3 {
+            color: #008542;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+        .qr-container {
+            text-align: center;
+            margin: 10px 0;
+            padding: 12px;
+            background: #e8eced;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 0px solid #008542;
+            margin-bottom: 13px;
+        }
+        .qr-container2 {
+            text-align: center;
+            margin: 7px 0;
+            margin-bottom: -16px;
+            margin-top: 0px;
+            padding: 4px;
+            background: #e8eced;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #008542;
+        }
+        .headMensagem {
+            background: #008542;
+            color: #fff;
+            padding: 7px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        .headMensagem p {
+            margin: 0;
+        }
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 3px;
+            border-radius: 4px;
+        }
+        .pix-code {
+            background: #d2d6d9;
+            padding: 0px;
+            border-radius: 4px;
+            margin: 0px 0;
+            font-family: monospace;
+            word-break: break-all;
+            border: 1px dashed #dee2e6;
+        }
+        .copy-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #008542;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0;
+            transition: all 0.3s ease;
+        }
+        .copy-button:hover {
+            background-color: #007035;
+            transform: translateY(-1px);
+        }
+        .warning-box {
+            background-color: #e8eced;
+            border: 1px solid #7a7f7c;
+            color: #008542;
+            padding: 8px;
+            border-radius: 8px;
+            margin-top: 2px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .warning-box h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 0px;
+        }
+        .warning-box p {
+            font-size: 15.7px;
+            margin-bottom: -4px;
+        }
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f11227;
+            margin-top: -6px;
+            margin-bottom: -6px;
+        }
+        .footer {
+            background-color: #004b23;
+            color: #ffffff;
+            padding: 25px 0; /* Mantém padding vertical, remove horizontal */
+            text-align: center;
+            margin-top: 22px;
+            width: 100vw; /* Força largura total da viewport */
+            position: relative;
+            left: 50%; /* Posiciona à esquerda da tela */
+            right: 50%; /* Posiciona à direita da tela */
+            margin-left: -50vw; /* Corrige posicionamento */
+            margin-right: -50vw; /* Corrige posicionamento */
+            margin-bottom: 0px;
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.1);
+        }
+        .footer-logo {
+            width: 75px;
+            margin: 0 auto 8px;
+            display: block;
+        }
+        .qr-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: fit-content;
+            margin: 0 auto;
+        }
+        .qr-content h3 {
+            color: #008542;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .qr-code-wrapper {
+            background: white;
+            padding: 3px;
+            border-radius: 9px;
+            border: 3px solid #f0f0f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .qr-code-wrapper .qr-code img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+        .qr-container p {
+            color: #333;
+            font-weight: 400;
+            font-size: 15px;
+            
+        }
+        .copy-icon {
+            color: #008542;
+            font-size: 18px;
+        }
+        .label-verde {
+            color: #008542;
+            font-size: 15px;
+        }
+        .payment-info {
+            background: #e8eced;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 11px;
+            border-left: 4px solid #008542;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="petrobras-header">
+        <div class="petrobras-header-content">
+            <div class="petrobras-logo-area">
+                <img src="../../logopetrobras.png" alt="Petrobras">
+            </div>
+            <div class="petrobras-title-area">
+                <h1>CONCURSO PETROBRAS 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+<div class="headMensagem">
+        <p>Inscrição <span> &gt; </span> Concurso Petrobras <span> &gt; </span> Confirmação</p>
+    </div>
+    <div class="container">
+                <div class="warning-box">
+            <h2>AVISO IMPORTANTE!</h2>
+            <p></p> 
+            <p></p>
+            <p>Ao prosseguir, você concorda em adicionar seu CPF na lista de participantes do Concurso Público Petrobras 2026 e se compromete em concluir o processo de Inscrição!</p>
+        </div>
+        
+            <div class="payment-info">
+            <h3>Inscrição Petrobras</h3>
+            <p><strong>Detalhes do Pagamento</strong> </p>
+            <p><strong>Nome: </strong><span id="nomeCliente"></span></p>
+            <p><strong>CPF: </strong><span id="cpfCliente"></span></p>
+            <p><strong>Valor:</strong> R$ 80,00</p>
+        </div>
+        
+<div class="qr-container2">
+            <div class="qr-content">
+                <h3>Escaneie o QR Code PIX</h3>
+                <div class="qr-code-wrapper">
+                    <div id="qrCode" class="qr-code"></div>
+                </div>
+            </div>     
+        <div class="qr-container">
+            <p style="margin-bottom: 10px; font-weight: 600;">Copie o código PIX:</p>
+            <div style="background-color: #ecf4ff; margin-bottom: 13px; padding: 10px 10px; border: 2.2px solid #3f6db6; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); overflow-x: auto;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div id="pixCode" style="max-width:600px;font-weight:bold;color:#193767;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;margin:0">
+                        <!-- Aqui o código Pix já deve ser inserido via JS existente -->
+                    </div>
+                    <button onclick="copyPixCode()" style="background: none; border: none; cursor: pointer;">
+                        <i class="fas fa-copy" style="color: #0071AD; font-size: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="copyPixCode()" class="copy-button" style="margin-top: 10px; background-color: #00863d;">
+                <i class="fas fa-copy"></i> Copiar código do QR Code
+            </button>
+            <p>1. Abra o ambiente do Pix do seu banco ou instituição financeira.</p>
+            <p>2. Copie o código em "Copiar código do QR Code" e selecione no seu app a opção "Pix Copia e Cola"</p>
+        </div>
+        </div>
+        <div id="paymentStatus" style="display: none;"></div>
+    </div>    
+
+    <footer class="footer">
+        <p>© CONCURSO PETROBRAS 2026 | Ambiente Seguro</p>
+    </footer>
+
+    <script>
+        function formatarCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        }
+
+        function copyPixCode() {
+            const pixCode = document.getElementById('pixCode').textContent.trim();
+            const copyButton = document.querySelector('.copy-button');
+            navigator.clipboard.writeText(pixCode).then(
+                function() {
+                    copyButton.innerHTML = '<i class="fas fa-check"></i> Código Copiado';
+                    copyButton.style.backgroundColor = '#28a745';
+                    setTimeout(() => {
+                        copyButton.innerHTML = '<i class="fas fa-copy"></i> Copiar código PIX';
+                        copyButton.style.backgroundColor = '#008542';
+                    }, 2000);
+                },
+                function(err) {
+                    console.error('Erro ao copiar:', err);
+                    copyButton.innerHTML = '<i class="fas fa-times"></i> Erro ao copiar';
+                    copyButton.style.backgroundColor = '#dc3545';
+                }
+            );
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Recupera dados do sessionStorage (gerados na página anterior)
+            const pixData = JSON.parse(sessionStorage.getItem("pix_data1") || '{}');
+            
+            // Validação básica
+            if (!pixData.pix) {
+                console.warn("⚠️ Nenhum código PIX encontrado no sessionStorage.");
+                document.getElementById("pixCode").innerText = "Erro: Pix não encontrado. Por favor, tente gerar novamente.";
+                return;
+            }
+
+            // Preenche o código PIX Copia e Cola
+            document.getElementById("pixCode").innerText = pixData.pix;
+            
+            // Preenche Nome e CPF
+            const nome = sessionStorage.getItem("nomeCliente") || pixData.nome || "Candidato";
+            const cpf = sessionStorage.getItem("cpfCliente") || pixData.cpf || "000.000.000-00";
+            
+            document.getElementById("nomeCliente").innerText = nome;
+            document.getElementById("cpfCliente").innerText = formatarCPF(cpf);
+
+            // Preenche Valor
+            const valorInscricao = localStorage.getItem("valor_inscricao") || "80,00";
+            const valorElements = document.querySelectorAll(".payment-info p");
+            valorElements.forEach(el => {
+                if (el.innerHTML.includes("Valor:")) {
+                    el.innerHTML = `<strong>Valor:</strong> R$ ${valorInscricao}`;
+                }
+            });
+
+            // Gera o QR Code visualmente
+            // Limpa qualquer conteúdo anterior
+            const qrContainer = document.getElementById("qrCode");
+            qrContainer.innerHTML = "";
+            
+            try {
+                new QRCode(qrContainer, {
+                    text: pixData.pix,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            } catch (e) {
+                console.error("Erro ao gerar QR Code visual:", e);
+                qrContainer.innerText = "Erro ao exibir QR Code";
+            }
+
+            // ===========================================
+            // VERIFICAÇÃO DE STATUS DO PAGAMENTO
+            // ===========================================
+            const transactionId = sessionStorage.getItem("externalId");
+            
+            // Instancia o PixService se disponível
+            if (typeof PixService !== 'undefined' && transactionId) {
+                const pixService = new PixService('pk_live_P7tZi7H728K25f7nOh82UdkNkULmKIJO', 'sk_live_sN1OsqQgn4VqOtnJ9UTLKe49vPvXzxCS');
+                console.log("🔄 Iniciando verificação de status para:", transactionId);
+                
+                // Elemento para exibir status
+                const statusDisplay = document.createElement("div");
+                statusDisplay.style.textAlign = "center";
+                statusDisplay.style.marginTop = "15px";
+                statusDisplay.style.fontWeight = "bold";
+                statusDisplay.style.color = "#008542";
+                statusDisplay.id = "status-display";
+                statusDisplay.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aguardando confirmação do pagamento...';
+                document.querySelector(".qr-container").appendChild(statusDisplay);
+
+                const checkStatus = async () => {
+                    try {
+                        const response = await pixService.getTransactionStatus(transactionId);
+                        
+                        if (response && response.data) {
+                            const status = String(response.data.status).toLowerCase();
+                            console.log("📊 Status atual:", status);
+                            
+                            if (['pago', 'paid', 'completed', 'approved'].includes(status)) {
+                                clearInterval(statusInterval);
+                                statusDisplay.innerHTML = '<i class="fas fa-check-circle"></i> Pagamento Confirmado!';
+                                statusDisplay.style.color = "#28a745"; // Verde sucesso
+                                
+                                // Redireciona para a página de obrigado
+                                setTimeout(() => {
+                                    window.location.href = '../concluido/index.html';
+                                }, 1000);
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Erro ao verificar status:", error);
+                    }
+                };
+
+                // Verifica a cada 5 segundos
+                const statusInterval = setInterval(checkStatus, 5000);
+                
+                // Verifica imediatamente também
+                checkStatus();
+            } else {
+                console.warn("⚠️ Sem ID de transação ou PixService indisponível.");
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
